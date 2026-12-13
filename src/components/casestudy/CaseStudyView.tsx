@@ -88,7 +88,7 @@ export function CaseStudyView({ caseStudy }: { caseStudy: CaseStudy }) {
           <div className="w-full mb-10 border-b border-border-primary" />
 
           {caseStudy.bannerImage && (
-            <div className="w-full overflow-hidden rounded-md bg-bg-elevated border border-border-primary/40 shadow-[inset_0px_0px_2px_2px_rgba(0,0,0,0.08)] dark:shadow-[inset_0px_0px_4px_4px_rgba(255,255,255,0.04)]">
+            <div className="w-full overflow-hidden rounded-md bg-bg-elevated border border-border-primary shadow-[inset_0px_0px_2px_2px_rgba(0,0,0,0.08)] dark:shadow-[inset_0px_0px_4px_4px_rgba(255,255,255,0.04)]">
               <img
                 src={caseStudy.bannerImage}
                 alt={caseStudy.title}

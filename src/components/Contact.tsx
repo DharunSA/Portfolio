@@ -30,7 +30,7 @@ const Contact = () => {
       {/* ── Contact CTA with Footer Video Background ──────── */}
       <section
         id="contact"
-        className="w-full max-w-2xl mx-auto px-4 lg:px-0 py-10"
+        className="w-full max-w-2xl mx-auto px-4 lg:px-0 pt-0 pb-10"
       >
         <Reveal y={16} scale={0.988} className="relative w-full overflow-hidden rounded-xl border-2 border-border-primary card-inset-shadow px-6 sm:px-10 py-14 sm:py-16 flex flex-col items-center justify-center text-center bg-[#0b0d13]">
           {/* Background Video */}

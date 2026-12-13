@@ -5,7 +5,7 @@ import { Reveal, StaggerList, StaggerItem } from '@/components/ui/MotionPrimitiv
 /* ── Certifications ──────────────────────────────────────── */
 export function Certifications() {
   return (
-    <section id="certificates" className="w-full flex justify-center items-center px-4 lg:px-0 mb-12">
+    <section id="certificates" className="w-full flex justify-center items-center px-4 lg:px-0 mb-6">
       <div className="max-w-2xl w-full flex flex-col h-full">
         <Reveal className="mb-6">
           <h2 className="text-4xl font-light text-text-primary text-start font-instrumentserif">
@@ -69,7 +69,7 @@ export function Certifications() {
 /* ── Education ───────────────────────────────────────────── */
 export function Education() {
   return (
-    <section id="education" className="w-full flex justify-center items-center px-4 lg:px-0 mb-12">
+    <section id="education" className="w-full flex justify-center items-center px-4 lg:px-0 mb-6">
       <div className="max-w-2xl w-full flex flex-col h-full">
         <Reveal className="mb-6">
           <h2 className="text-4xl font-light text-text-primary text-start font-instrumentserif">
@@ -83,7 +83,7 @@ export function Education() {
               <div className="p-5 rounded-lg border-2 border-border-primary card-inset-shadow bg-bg-primary transition-colors duration-200 hover:bg-bg-elevated/30">
                 <div className="flex items-start gap-3.5 mb-3">
                   {edu.logo && (
-                    <div className="w-10 h-10 rounded-xl bg-white border border-border-primary/60 card-inset-shadow flex items-center justify-center overflow-hidden shrink-0 p-1 mt-0.5">
+                    <div className="w-10 h-10 rounded-xl bg-white border border-border-primary card-inset-shadow flex items-center justify-center overflow-hidden shrink-0 p-1 mt-0.5">
                       <img src={edu.logo} alt={`${edu.institution} logo`} className="w-full h-full object-contain" />
                     </div>
                   )}
@@ -122,14 +122,14 @@ export function Education() {
 /* ── Achievements ────────────────────────────────────────── */
 const iconMap = {
   trophy: '🏆',
-  star:   '⭐',
-  users:  '👥',
-  award:  '🎖️',
+  star: '⭐',
+  users: '👥',
+  award: '🎖️',
 };
 
 export function Achievements() {
   return (
-    <section id="achievements" className="w-full flex justify-center items-center px-4 lg:px-0 mb-12">
+    <section id="achievements" className="w-full flex justify-center items-center px-4 lg:px-0 mb-6">
       <div className="max-w-2xl w-full flex flex-col h-full">
         <Reveal className="mb-6">
           <h2 className="text-4xl font-light text-text-primary text-start font-instrumentserif">

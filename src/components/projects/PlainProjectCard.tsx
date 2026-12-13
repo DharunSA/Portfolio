@@ -47,7 +47,7 @@ export default function PlainProjectCard({ project }: PlainProjectCardProps) {
       aria-label={`View case study for ${project.title}`}
     >
       {/* Thumbnail */}
-      <div className="aspect-[4/3] w-full rounded-md overflow-hidden relative mb-4 bg-bg-elevated border border-border-primary/30">
+      <div className="aspect-[4/3] w-full rounded-md overflow-hidden relative mb-4 bg-bg-elevated border border-border-primary">
         {cardImage ? (
           <img
             src={cardImage}

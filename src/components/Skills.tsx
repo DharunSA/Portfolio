@@ -41,7 +41,7 @@ const Skills = () => {
   const [activeIdx, setActiveIdx] = useState<number | null>(null);
 
   return (
-    <section id="skills" className="w-full flex justify-center items-center px-4 lg:px-0 mb-8">
+    <section id="skills" className="w-full flex justify-center items-center px-4 lg:px-0 mb-6">
       <div className="max-w-2xl w-full flex flex-col">
 
         <Reveal>

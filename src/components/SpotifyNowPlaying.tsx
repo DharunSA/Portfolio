@@ -303,7 +303,7 @@ export default function SpotifyNowPlaying({ className = '' }: { className?: stri
               className="h-7 w-7 rounded-full object-cover border border-border-primary vinyl-spin"
             />
             {/* Vinyl centre hole */}
-            <span className="absolute h-2 w-2 rounded-full bg-bg-primary border border-border-primary/40 pointer-events-none" />
+            <span className="absolute h-2 w-2 rounded-full bg-bg-primary border border-border-primary pointer-events-none" />
           </>
         ) : (
           <SpotifyIcon active={isOnline} />

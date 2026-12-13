@@ -8,7 +8,7 @@ const Projects = () => {
   const featured = getFeaturedProjects().slice(0, 4);
 
   return (
-    <section id="projects" className="w-full flex justify-center items-center px-4 lg:px-0 mb-12">
+    <section id="projects" className="w-full flex justify-center items-center px-4 lg:px-0 mb-6">
       <div className="max-w-2xl w-full flex flex-col">
         {/* HEADER */}
         <Reveal className="mb-6">

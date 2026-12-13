@@ -93,7 +93,7 @@ function CompanyGroup({ exps, defaultOpen = false }: { exps: Experience[]; defau
         <div className="flex items-center justify-between gap-2 mb-2">
           <div className="flex items-center gap-3 min-w-0">
             {logo ? (
-              <div className="w-10 h-10 rounded-xl bg-white border border-border-primary/60 card-inset-shadow flex items-center justify-center overflow-hidden shrink-0 p-1">
+              <div className="w-10 h-10 rounded-xl bg-white border border-border-primary card-inset-shadow flex items-center justify-center overflow-hidden shrink-0 p-1">
                 <img src={logo} alt={`${company} logo`} className="w-full h-full object-contain" />
               </div>
             ) : (
@@ -113,13 +113,13 @@ function CompanyGroup({ exps, defaultOpen = false }: { exps: Experience[]; defau
           )}
         </div>
 
-        <div className="pt-2 flex flex-col border-b border-border-primary/50">
+        <div className="pt-2 flex flex-col border-b border-border-primary">
           {exps.map((exp, i) => {
             const isLast = i === exps.length - 1;
             return (
               <div key={exp.id} className="relative pl-6 pb-6 last:pb-2">
-                <div className={`absolute left-[11px] w-[1px] bg-border-primary/60 top-[-16px] ${isLast ? 'h-[28px]' : 'bottom-0'}`} />
-                <div className="absolute left-[11px] top-[4px] w-2.5 h-[8px] border-l border-b border-border-primary/60 rounded-bl-[4px]" />
+                <div className={`absolute left-[11px] w-[1px] bg-border-primary top-[-16px] ${isLast ? 'h-[28px]' : 'bottom-0'}`} />
+                <div className="absolute left-[11px] top-[4px] w-2.5 h-[8px] border-l border-b border-border-primary rounded-bl-[4px]" />
                 <RoleEntry exp={exp} defaultExpanded={defaultOpen} />
               </div>
             );
@@ -140,7 +140,7 @@ const Experience = () => {
   const groups = Array.from(grouped.values());
 
   return (
-    <section id="experience" className="w-full flex justify-center items-center px-4 lg:px-0 mb-12">
+    <section id="experience" className="w-full flex justify-center items-center px-4 lg:px-0 mb-6">
       <div className="max-w-2xl w-full flex flex-col h-full">
         <Reveal className="mb-6">
           <h2 className="text-4xl font-light text-text-primary text-start font-instrumentserif">
