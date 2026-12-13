@@ -144,6 +144,16 @@ section[id] { scroll-margin-top: 80px; }
 }
 .vinyl-spin { animation: vinyl-spin 10s linear infinite; }
 
+/* Gentle vertical float — used by AudioIntroEasterEgg */
+@keyframes float-gentle {
+  0%, 100% { transform: translateY(0px); }
+  50%      { transform: translateY(-4px); }
+}
+.animate-float-gentle { animation: float-gentle 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) {
+  .animate-float-gentle { animation: none; }
+}
+
 /* Equalizer bars — used by SpotifyNowPlaying audio visualizer */
 @keyframes eq-bounce {
   0%, 100% { transform: scaleY(0.3); }
