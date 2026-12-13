@@ -1,4 +1,5 @@
 import { useState } from 'react';
+import { Link } from 'react-router-dom';
 import { siteConfig } from '@/data/siteConfig';
 import SpotifyNowPlaying from './SpotifyNowPlaying';
 
@@ -114,12 +115,12 @@ const Hero = () => {
 
           {/* ── Bio paragraph 1 ───────────────────────────────── */}
           <p className="text-text-secondary opacity-70 leading-relaxed text-[16px] font-instrumentsans tracking-tight max-w-2xl font-light">
-            <a
-              href="#projects"
+            <Link
+              to="/projects"
               className="underline text-text-primary hover:text-blue-500 transition-colors font-light tracking-tight decoration-text-primary/30 underline-offset-4 font-instrumentsans"
             >
               Full-Stack Developer
-            </a>{" "}
+            </Link>{" "}
             & ECE Student at IIIT Sri City — bridging AI/ML, modern web, and IoT/Embedded systems. Turning complex challenges into elegant solutions with curiosity and precision.
           </p>
 

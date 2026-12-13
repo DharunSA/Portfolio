@@ -1,5 +1,5 @@
 // =============================================================
-// EXPERIENCE DATA — sourced from résumé
+// EXPERIENCE DATA — sourced from résumé (+ retained Frontend internship)
 // =============================================================
 
 export interface Experience {
@@ -22,6 +22,26 @@ export interface Experience {
 
 export const experiences: Experience[] = [
   {
+    id: "nermai-intern",
+    company: "Nermai Technologies",
+    role: "Android Application Developer Intern",
+    period: "Sept 2026 – Oct 2026",
+    startDate: "2026-09-01",
+    endDate: "2026-10-31",
+    type: "internship",
+    logoInitial: "N",
+    logoColor: "#0f172a",
+    description:
+      "Architected DialysisConnect with role-based dashboards across 5 user roles, a 3-step dialysis session workflow over 9 FastAPI/SQLAlchemy microservices, and runtime SQLite deduplication.",
+    responsibilities: [
+      "Architected DialysisConnect using React Native, Expo, TypeScript, and Zustand, with role-based dashboards for 5 user roles and multi-tenant data isolation.",
+      "Built a 3-step dialysis session workflow (vitals, medications, dialyzer lifecycle) with JWT-secured REST APIs on a FastAPI/SQLAlchemy backend of 9 microservices, cutting clinical documentation overhead by 35%.",
+      "Added runtime SQLite migrations and timestamp-based deduplication, removing HTTP 500 errors and improving reliability by 40%.",
+    ],
+    techStack: ["React Native", "Expo", "TypeScript", "Zustand", "FastAPI", "SQLAlchemy", "SQLite", "JWT", "REST APIs"],
+    links: { company: "https://nermaitechnologies.com/" },
+  },
+  {
     id: "titan-intern",
     company: "Titan Company Limited",
     role: "Software Engineer Intern",
@@ -36,10 +56,10 @@ export const experiences: Experience[] = [
     description:
       "Architected and deployed a scalable enterprise HR system for Titan's internal operations, increasing data processing efficiency and reducing administrative overhead significantly.",
     responsibilities: [
-      "Architected a scalable full-stack system for enterprise HR operations using the MERN stack, enhancing internal data processing efficiency by 25%.",
-      "Secured sensitive infrastructure by implementing JWT-based authentication and robust RESTful APIs for 500+ active directory users.",
-      "Optimized frontend performance by 30% through React-based dashboards featuring advanced state management and data-driven server-side filtering.",
-      "Engineered integrated attendance and project management modules with secure file handling, reducing manual administrative overhead by 40%.",
+      "Architected a full-stack enterprise HR system on the MERN stack, improving internal data processing efficiency by 25%.",
+      "Implemented JWT authentication and RESTful APIs securing access for 500+ directory users.",
+      "Improved frontend performance by 30% via React dashboards with advanced state management and server-side filtering.",
+      "Built attendance and project management modules with secure file handling, cutting manual admin work by 40%.",
     ],
     techStack: ["React.js", "Node.js", "Express.js", "MongoDB", "JWT", "REST APIs", "JavaScript"],
     links: { company: "https://www.titancompany.in/" },

@@ -16,38 +16,45 @@ export function Certifications() {
           {certificates.map((cert) => {
             const isPlaceholder = cert.credential.startsWith('[');
             return (
-              <div key={cert.id} className="flex items-center justify-between gap-3 py-5 first:pt-0">
-                <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 min-w-0">
-                  <span className="text-base font-medium text-text-primary font-instrumentsans">
-                    {cert.title} by
-                  </span>
-                  <img
-                    src={cert.issuerLogo}
-                    alt={cert.issuer}
-                    className="w-5 h-5 rounded-sm object-contain shrink-0"
-                  />
-                  <span className="text-base font-medium text-text-primary font-instrumentsans">
-                    {cert.issuer}
-                  </span>
-                  {cert.date && (
-                    <span className="text-sm text-text-muted font-instrumentsans ml-2">· {cert.date}</span>
+              <div key={cert.id} className="py-5 first:pt-0">
+                <div className="flex items-center justify-between gap-3">
+                  <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 min-w-0">
+                    <span className="text-base font-medium text-text-primary font-instrumentsans">
+                      {cert.title} by
+                    </span>
+                    <img
+                      src={cert.issuerLogo}
+                      alt={cert.issuer}
+                      className="w-5 h-5 rounded-sm object-contain shrink-0"
+                    />
+                    <span className="text-base font-medium text-text-primary font-instrumentsans">
+                      {cert.issuer}
+                    </span>
+                    {cert.date && (
+                      <span className="text-sm text-text-muted font-instrumentsans ml-2">· {cert.date}</span>
+                    )}
+                  </div>
+
+                  {!isPlaceholder ? (
+                    <a
+                      href={cert.credential}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="p-1.5 rounded-lg transition hover:bg-hover-tint shrink-0"
+                      aria-label={`View ${cert.title} credential`}
+                    >
+                      <ExternalLink size={15} className="text-text-muted" />
+                    </a>
+                  ) : (
+                    <span className="text-xs text-text-muted italic font-instrumentsans shrink-0">
+                      link pending
+                    </span>
                   )}
                 </div>
-
-                {!isPlaceholder ? (
-                  <a
-                    href={cert.credential}
-                    target="_blank"
-                    rel="noopener noreferrer"
-                    className="p-1.5 rounded-lg transition hover:bg-hover-tint shrink-0"
-                    aria-label={`View ${cert.title} credential`}
-                  >
-                    <ExternalLink size={15} className="text-text-muted" />
-                  </a>
-                ) : (
-                  <span className="text-xs text-text-muted italic font-instrumentsans shrink-0">
-                    link pending
-                  </span>
+                {cert.description && (
+                  <p className="text-sm text-text-secondary font-instrumentsans leading-relaxed mt-2">
+                    {cert.description}
+                  </p>
                 )}
               </div>
             );

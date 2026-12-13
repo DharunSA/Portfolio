@@ -24,6 +24,7 @@ export const siteConfig = {
 
   titles: [
     "Full-Stack Developer",
+    "Android Developer",
     "ECE Student",
     "AI/ML Engineer",
     "Web Dev Lead @ GDG",
@@ -37,8 +38,8 @@ export const siteConfig = {
       display: "DharunSA",
     },
     linkedin: {
-      url: "https://www.linkedin.com/in/dharun-sa-550648204/",
-      username: "dharun-sa-550648204",
+      url: "https://www.linkedin.com/in/dharun-sa/",
+      username: "dharun-sa",
       display: "dharun-sa",
     },
     twitter: {
@@ -74,12 +75,11 @@ export const siteConfig = {
     education: { id: "education", number: "04", title: "Education" },
     achievements: { id: "achievements", number: "05", title: "Leadership & Achievements" },
     certificates: { id: "certificates", number: "06", title: "Certifications" },
-    gallery: { id: "gallery", number: "07", title: "Gallery" },
-    contact: { id: "contact", number: "08", title: "Contact" },
+    contact: { id: "contact", number: "07", title: "Contact" },
   },
 
   resume: {
-    path: "/Dharun_New.pdf",
+    path: "/Dharun_Saravanakumar_Resume.pdf",
     filename: "Dharun_Saravanakumar_Resume.pdf",
   },
 } as const;

@@ -147,8 +147,8 @@ const Experience = () => {
           </h2>
         </div>
         <div className="flex flex-col">
-          {groups.map((group, index) => (
-            <CompanyGroup key={group[0].id} exps={group} defaultOpen={index === 0} />
+          {groups.map((group) => (
+            <CompanyGroup key={group[0].id} exps={group} defaultOpen={true} />
           ))}
         </div>
       </div>

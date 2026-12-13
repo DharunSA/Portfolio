@@ -21,6 +21,7 @@ export default {
         'bg-nav':        'var(--color-bg-nav)',
         'text-primary':   'var(--color-text-primary)',
         'text-secondary': 'var(--color-text-secondary)',
+        'text-tertiary':  'var(--color-text-tertiary)',
         'text-muted':     'var(--color-text-muted)',
         'border-primary': 'var(--color-border-primary)',
         'border-secondary':'var(--color-border-secondary)',

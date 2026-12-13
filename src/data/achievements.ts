@@ -18,7 +18,7 @@ export const achievements: Achievement[] = [
     subtitle: "GDG (Google Developer Group) — IIIT Sri City",
     date: "2025 — Present",
     description:
-      "Directing technical mentorship for 750+ students in modern web stacks and AI-driven application deployment through workshops and bootcamps.",
+      "Mentoring 750+ students in modern web stacks and AI-driven app deployment through workshops and bootcamps.",
     icon: "users",
   },
   {
@@ -27,7 +27,7 @@ export const achievements: Achievement[] = [
     subtitle: "50+ competing teams",
     date: "November 2024",
     description:
-      "Secured 1st place among 50+ teams for a real-time IoT water-quality monitoring system with a React-based analytics dashboard.",
+      "Secured 1st place among 50+ teams for a real-time IoT water-quality monitoring system with a React analytics dashboard.",
     icon: "trophy",
   },
   {
@@ -36,7 +36,7 @@ export const achievements: Achievement[] = [
     subtitle: "Abhisarga '25 — Annual Cultural Fest",
     date: "2025",
     description:
-      "Negotiated corporate partnerships, contributing to a 20% increase in the flagship event's operational budget.",
+      "Negotiated corporate partnerships, driving a 20% increase in the event's operational budget.",
     icon: "star",
   },
 ];
@@ -84,16 +84,18 @@ export interface Certificate {
   issuerLogo: string;
   credential: string;
   date?: string;
+  description?: string;
 }
 
 export const certificates: Certificate[] = [
   {
     id: "gcp-cert",
-    title: "Google Cloud Certification",
-    issuer: "Google Cloud",
+    title: "Google Cloud Skills Boost",
+    issuer: "Google Cloud Platform",
     issuerLogo: "https://cdn.jsdelivr.net/gh/devicons/devicon@latest/icons/googlecloud/googlecloud-original.svg",
-    // TODO: Replace with your actual LinkedIn certificate link
     credential: "[YOUR_GCP_LINKEDIN_CERTIFICATE_LINK]",
-    date: "2024",
+    date: "2023",
+    description:
+      "Completed multiple GCP Skill Badges covering Cloud Computing, ML APIs, VPC, Cloud Networking, IAM, Compute Engine, Cloud Storage, and Infrastructure Management.",
   },
 ];
