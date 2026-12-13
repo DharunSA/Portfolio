@@ -30,7 +30,7 @@ const Contact = () => {
       {/* ── Contact CTA with Footer Video Background ──────── */}
       <section
         id="contact"
-        className="w-full max-w-3xl mx-auto px-4 lg:px-0 py-10"
+        className="w-full max-w-2xl mx-auto px-4 lg:px-0 py-10"
       >
         <Reveal y={16} scale={0.988} className="relative w-full overflow-hidden rounded-xl border-2 border-border-primary card-inset-shadow px-6 sm:px-10 py-14 sm:py-16 flex flex-col items-center justify-center text-center bg-[#0b0d13]">
           {/* Background Video */}
@@ -132,8 +132,8 @@ const Contact = () => {
       </section>
 
       {/* ── Footer ────────────────────────────────────────── */}
-      <footer className="w-full flex justify-center items-center pb-12 pt-4 px-2 lg:px-0">
-        <div className="relative z-10 w-full max-w-3xl pt-4 pb-2 px-0">
+      <footer className="w-full flex justify-center items-center pb-12 pt-4 px-4 lg:px-0">
+        <div className="relative z-10 w-full max-w-2xl pt-4 pb-2 px-0">
           <div className="flex flex-col md:flex-row justify-between items-center gap-1 md:gap-2 text-sm text-text-primary border-t border-border-primary pt-4 font-instrumentsans">
             <span>
               Crafted with <span className="text-red-500">❤️</span> by{' '}

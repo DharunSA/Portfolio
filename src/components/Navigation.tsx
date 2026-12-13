@@ -35,12 +35,12 @@ const Navigation = () => {
 
   return (
     <header
-      className={`sticky top-0 z-50 flex justify-center w-full transition-shadow duration-300 ${
+      className={`sticky top-0 z-50 flex justify-center w-full bg-bg-nav backdrop-blur-md transition-shadow duration-300 ${
         scrolled ? 'shadow-[0_1px_0_0_var(--color-border-primary)]' : ''
       }`}
     >
       <nav
-        className="bg-bg-nav backdrop-blur-md w-full max-w-2xl flex justify-between items-center px-3 md:px-0 py-2"
+        className="w-full max-w-2xl flex justify-between items-center px-3 md:px-0 py-2"
       >
         {/* Logo */}
         <motion.a
