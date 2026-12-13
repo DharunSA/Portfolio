@@ -1,6 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
+import { AnimatePresence, motion } from 'framer-motion';
 import { siteConfig } from '@/data/siteConfig';
+import { IOS_EASE, IOS_SPRING, StaggerList, StaggerItem } from '@/components/ui/MotionPrimitives';
 import SpotifyNowPlaying from './SpotifyNowPlaying';
 import AudioIntroEasterEgg from './AudioIntroEasterEgg';
 
@@ -15,63 +17,85 @@ const Hero = () => {
 
   return (
     <section id="home" className="w-full flex justify-center items-center px-4 pt-5 pb-6 mb-6">
-      <div className="max-w-2xl w-full flex flex-col items-start text-start">
+      <StaggerList immediate staggerDelay={0.055} className="max-w-2xl w-full flex flex-col items-start text-start">
 
         {/* ── Banner ──────────────────────────────────────────── */}
-        <div className="relative w-full aspect-[16/9] sm:aspect-[2/1] overflow-hidden rounded-md card-inset-shadow mb-6">
-          <img
-            src="/Bright.jpeg"
-            alt="Banner bright"
-            className="absolute inset-0 w-full h-full object-cover dark:opacity-0 transition-opacity duration-300"
-          />
-          <img
-            src="/dark.jpeg"
-            alt="Banner dark"
-            className="absolute inset-0 w-full h-full object-cover opacity-0 dark:opacity-100 transition-opacity duration-300"
-          />
-        </div>
+        <StaggerItem className="w-full">
+          <div className="relative w-full aspect-[16/9] sm:aspect-[2/1] overflow-hidden rounded-md card-inset-shadow mb-6">
+            <img
+              src="/Bright.jpeg"
+              alt="Banner bright"
+              className="absolute inset-0 w-full h-full object-cover dark:opacity-0 transition-opacity duration-500 ease-ios"
+            />
+            <img
+              src="/dark.jpeg"
+              alt="Banner dark"
+              className="absolute inset-0 w-full h-full object-cover opacity-0 dark:opacity-100 transition-opacity duration-500 ease-ios"
+            />
+          </div>
+        </StaggerItem>
 
         <div className="w-full">
           {/* ── Profile row ─────────────────────────────────── */}
-          <div className="flex flex-row items-center gap-5 mb-3 w-full">
-            <div className="relative overflow-hidden rounded-md shrink-0 card-inset-shadow">
-              <img
-                src="/WhatsApp Image 2025-09-14 at 23.20.07_86f2897e.jpg"
-                alt={siteConfig.name}
-                className="h-[88px] w-[88px] aspect-square object-cover bg-amber-300 dark:bg-blue-700"
-              />
+          <StaggerItem>
+            <div className="flex flex-row items-center gap-5 mb-3 w-full">
+              <motion.div
+                whileHover={{ scale: 1.03 }}
+                transition={IOS_SPRING}
+                className="relative overflow-hidden rounded-md shrink-0 card-inset-shadow"
+              >
+                <img
+                  src="/WhatsApp Image 2025-09-14 at 23.20.07_86f2897e.jpg"
+                  alt={siteConfig.name}
+                  className="h-[88px] w-[88px] aspect-square object-cover bg-amber-300 dark:bg-blue-700"
+                />
+              </motion.div>
+              <div className="flex flex-col items-start justify-end gap-0.5 min-w-0 w-full mt-auto">
+                <h1 className="text-3xl sm:text-4xl font-light tracking-tight text-text-primary font-instrumentserif truncate w-full">
+                  {siteConfig.name}
+                </h1>
+                <p className="text-[14px] text-text-secondary opacity-70 font-light font-instrumentsans tracking-tight">
+                  {siteConfig.tagline}
+                </p>
+              </div>
             </div>
-            <div className="flex flex-col items-start justify-end gap-0.5 min-w-0 w-full mt-auto">
-              <h1 className="text-3xl sm:text-4xl font-light tracking-tight text-text-primary font-instrumentserif truncate w-full">
-                {siteConfig.name}
-              </h1>
-              <p className="text-[14px] text-text-secondary opacity-70 font-light font-instrumentsans tracking-tight">
-                {siteConfig.tagline}
-              </p>
-            </div>
-          </div>
+          </StaggerItem>
 
           {/* ── Social icons row ────────────────────────────── */}
-          <div className="flex flex-wrap items-center gap-2.5 mt-3 mb-6 text-text-secondary opacity-80">
+          <StaggerItem>
+            <div className="flex flex-wrap items-center gap-2.5 mt-3 mb-6 text-text-secondary opacity-80">
 
-            {/* Email copy */}
-            <button
-              onClick={handleCopyEmail}
-              className="group relative inline-flex items-center gap-1 text-[14px] font-normal text-text-secondary opacity-70 hover:opacity-100 hover:text-text-primary transition-all duration-200 cursor-pointer"
-            >
-              <span className="underline decoration-text-secondary/30 underline-offset-4 font-instrumentsans">
-                {siteConfig.email}
-              </span>
-              {copied ? (
-                <span className="text-[10px] text-green-500 font-medium ml-1">done</span>
-              ) : (
-                <svg viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="opacity-40 group-hover:opacity-100 transition-opacity shrink-0">
-                  <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
-                  <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
-                </svg>
-              )}
-              <Tooltip>Copy Email</Tooltip>
-            </button>
+              {/* Email copy */}
+              <motion.button
+                onClick={handleCopyEmail}
+                whileTap={{ scale: 0.96 }}
+                transition={IOS_SPRING}
+                className="group relative inline-flex items-center gap-1 text-[14px] font-normal text-text-secondary opacity-70 hover:opacity-100 hover:text-text-primary transition-all duration-200 cursor-pointer"
+              >
+                <span className="underline decoration-text-secondary/30 underline-offset-4 font-instrumentsans">
+                  {siteConfig.email}
+                </span>
+                <AnimatePresence mode="wait" initial={false}>
+                  {copied ? (
+                    <motion.span
+                      key="done"
+                      initial={{ opacity: 0, scale: 0.85 }}
+                      animate={{ opacity: 1, scale: 1 }}
+                      exit={{ opacity: 0, scale: 0.85 }}
+                      transition={{ duration: 0.16, ease: IOS_EASE }}
+                      className="text-[10px] text-green-500 font-medium ml-1"
+                    >
+                      done
+                    </motion.span>
+                  ) : (
+                    <svg key="copy" viewBox="0 0 24 24" width="12" height="12" stroke="currentColor" strokeWidth="2" fill="none" strokeLinecap="round" strokeLinejoin="round" className="opacity-40 group-hover:opacity-100 transition-opacity shrink-0">
+                      <rect x="9" y="9" width="13" height="13" rx="2" ry="2"></rect>
+                      <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+                    </svg>
+                  )}
+                </AnimatePresence>
+                <Tooltip>Copy Email</Tooltip>
+              </motion.button>
 
             <span className="opacity-20 select-none">|</span>
 
@@ -104,54 +128,61 @@ const Hero = () => {
               </svg>
             </SocialIcon>
 
-            {/* LinkedIn */}
-            <SocialIcon href={siteConfig.socials.linkedin.url} label="LinkedIn" tooltip="LinkedIn">
-              <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
-                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
-                <rect x="2" y="9" width="4" height="12" />
-                <circle cx="4" cy="4" r="2" />
-              </svg>
-            </SocialIcon>
-          </div>
+              {/* LinkedIn */}
+              <SocialIcon href={siteConfig.socials.linkedin.url} label="LinkedIn" tooltip="LinkedIn">
+                <svg viewBox="0 0 24 24" width="19" height="19" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
+                  <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z" />
+                  <rect x="2" y="9" width="4" height="12" />
+                  <circle cx="4" cy="4" r="2" />
+                </svg>
+              </SocialIcon>
+            </div>
+          </StaggerItem>
 
           {/* ── Bio paragraph 1 ───────────────────────────────── */}
-          <p className="text-text-secondary opacity-70 leading-relaxed text-[16px] font-instrumentsans tracking-tight max-w-2xl font-light">
-            <Link
-              to="/projects"
-              className="underline text-text-primary hover:text-blue-500 transition-colors font-light tracking-tight decoration-text-primary/30 underline-offset-4 font-instrumentsans"
-            >
-              Full-Stack Developer
-            </Link>{" "}
-            & ECE Student at IIIT Sri City — bridging AI/ML, modern web, and IoT/Embedded systems. Turning complex challenges into elegant solutions with curiosity and precision.
-          </p>
+          <StaggerItem>
+            <p className="text-text-secondary opacity-70 leading-relaxed text-[16px] font-instrumentsans tracking-tight max-w-2xl font-light">
+              <Link
+                to="/projects"
+                className="underline text-text-primary hover:text-blue-500 transition-colors font-light tracking-tight decoration-text-primary/30 underline-offset-4 font-instrumentsans"
+              >
+                Full-Stack Developer
+              </Link>{" "}
+              & ECE Student at IIIT Sri City — bridging AI/ML, modern web, and IoT/Embedded systems. Turning complex challenges into elegant solutions with curiosity and precision.
+            </p>
+          </StaggerItem>
 
           {/* ── Bio paragraph 2 ───────────────────────────────── */}
-          <p className="text-text-primary opacity-70 leading-relaxed text-[16px] font-instrumentsans tracking-tight max-w-2xl font-regular mt-4">
-            Wanna know more ? Get my{" "}
-            <a
-              href={siteConfig.resume.path}
-              download={siteConfig.resume.filename}
-              className="underline text-text-primary hover:text-blue-500 transition-colors font-light decoration-text-primary/30 underline-offset-4"
-            >
-              resume
-            </a>{" "}
-            or{" "}
-            <a
-              href={`mailto:${siteConfig.email}`}
-              className="underline text-text-primary hover:text-blue-500 transition-colors font-light decoration-text-primary/30 underline-offset-4"
-            >
-              reach out via email
-            </a>{" "}
-            with me..
-          </p>
+          <StaggerItem>
+            <p className="text-text-primary opacity-70 leading-relaxed text-[16px] font-instrumentsans tracking-tight max-w-2xl font-regular mt-4">
+              Wanna know more ? Get my{" "}
+              <a
+                href={siteConfig.resume.path}
+                download={siteConfig.resume.filename}
+                className="underline text-text-primary hover:text-blue-500 transition-colors font-light decoration-text-primary/30 underline-offset-4"
+              >
+                resume
+              </a>{" "}
+              or{" "}
+              <a
+                href={`mailto:${siteConfig.email}`}
+                className="underline text-text-primary hover:text-blue-500 transition-colors font-light decoration-text-primary/30 underline-offset-4"
+              >
+                reach out via email
+              </a>{" "}
+              with me..
+            </p>
+          </StaggerItem>
 
           {/* ── Spotify Status Row ──────────────────────────── */}
-          <div className="w-full mt-6 pt-3 pb-3 border-t border-border-primary/40 grid grid-cols-1 sm:grid-cols-2 items-center gap-3">
-            <SpotifyNowPlaying />
-            <AudioIntroEasterEgg />
-          </div>
+          <StaggerItem>
+            <div className="w-full mt-6 pt-3 pb-3 border-t border-border-primary/40 grid grid-cols-1 sm:grid-cols-2 items-center gap-3">
+              <SpotifyNowPlaying />
+              <AudioIntroEasterEgg />
+            </div>
+          </StaggerItem>
         </div>
-      </div>
+      </StaggerList>
     </section>
   );
 };
@@ -159,7 +190,7 @@ const Hero = () => {
 /* ── Helpers ──────────────────────────────────────────────── */
 function Tooltip({ children }: { children: React.ReactNode }) {
   return (
-    <span className="absolute font-semibold top-full left-1/2 -translate-x-1/2 mt-2 px-2 py-0.5 bg-white dark:bg-zinc-800 text-slate-800 dark:text-white text-xs rounded shadow-md opacity-0 group-hover:opacity-100 transition-opacity pointer-events-none whitespace-nowrap border border-slate-200 dark:border-zinc-700 z-50">
+    <span className="absolute font-semibold top-full left-1/2 -translate-x-1/2 mt-2 px-2 py-0.5 bg-white dark:bg-zinc-800 text-slate-800 dark:text-white text-xs rounded shadow-md opacity-0 translate-y-1 group-hover:opacity-100 group-hover:translate-y-0 transition-all duration-200 pointer-events-none whitespace-nowrap border border-slate-200 dark:border-zinc-700 z-50">
       {children}
     </span>
   );
@@ -167,16 +198,19 @@ function Tooltip({ children }: { children: React.ReactNode }) {
 
 function SocialIcon({ href, label, tooltip, children }: { href: string; label: string; tooltip: string; children: React.ReactNode }) {
   return (
-    <a
+    <motion.a
       href={href}
       target="_blank"
       rel="noopener noreferrer"
       aria-label={label}
-      className="group relative text-text-secondary opacity-60 hover:opacity-100 hover:text-text-primary transition-all duration-200"
+      whileHover={{ y: -2 }}
+      whileTap={{ scale: 0.9 }}
+      transition={IOS_SPRING}
+      className="group relative text-text-secondary opacity-60 hover:opacity-100 hover:text-text-primary transition-colors duration-200"
     >
       {children}
       <Tooltip>{tooltip}</Tooltip>
-    </a>
+    </motion.a>
   );
 }
 

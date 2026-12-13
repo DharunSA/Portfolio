@@ -3,6 +3,7 @@ import { ChevronDown, Code2 } from 'lucide-react';
 import { motion, AnimatePresence } from 'framer-motion';
 import { experiences } from '@/data/experience';
 import type { Experience } from '@/data/experience';
+import { IOS_SHEET_EASE, IOS_SPRING, Reveal, StaggerList, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 function formatDate(iso: string): string {
   const d = new Date(iso + 'T00:00:00');
@@ -41,7 +42,7 @@ function RoleEntry({ exp, defaultExpanded = false }: { exp: Experience; defaultE
           </span>
           <motion.div
             animate={{ rotate: open ? 180 : 0 }}
-            transition={{ duration: 0.3, ease: 'power2.out' as any }}
+            transition={IOS_SPRING}
             className="shrink-0 p-1 rounded-lg hover:bg-hover-tint"
           >
             <ChevronDown size={15} className="text-text-muted" />
@@ -56,7 +57,7 @@ function RoleEntry({ exp, defaultExpanded = false }: { exp: Experience; defaultE
             initial={{ height: 0, opacity: 0 }}
             animate={{ height: 'auto', opacity: 1 }}
             exit={{ height: 0, opacity: 0 }}
-            transition={{ duration: 0.35, ease: 'easeInOut' }}
+            transition={{ duration: 0.36, ease: IOS_SHEET_EASE }}
             className="overflow-hidden"
           >
             <div className="pt-3 space-y-2">
@@ -87,7 +88,7 @@ function CompanyGroup({ exps, defaultOpen = false }: { exps: Experience[]; defau
   const [{ company, location, logo, logoInitial, logoColor }] = exps;
 
   return (
-    <div className="pt-6 first:pt-0">
+    <div>
       <div className="relative">
         <div className="flex items-center justify-between gap-2 mb-2">
           <div className="flex items-center gap-3 min-w-0">
@@ -141,16 +142,18 @@ const Experience = () => {
   return (
     <section id="experience" className="w-full flex justify-center items-center px-4 lg:px-0 mb-12">
       <div className="max-w-2xl w-full flex flex-col h-full">
-        <div className="mb-6">
+        <Reveal className="mb-6">
           <h2 className="text-4xl font-light text-text-primary text-start font-instrumentserif">
             Experience.
           </h2>
-        </div>
-        <div className="flex flex-col">
+        </Reveal>
+        <StaggerList staggerDelay={0.07} className="flex flex-col">
           {groups.map((group) => (
-            <CompanyGroup key={group[0].id} exps={group} defaultOpen={true} />
+            <StaggerItem key={group[0].id} className="pt-6 first:pt-0">
+              <CompanyGroup exps={group} defaultOpen={true} />
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerList>
       </div>
     </section>
   );

@@ -1,6 +1,8 @@
 import { ExternalLink, GitBranch } from 'lucide-react';
 import { useNavigate } from 'react-router-dom';
+import { motion } from 'framer-motion';
 import type { Project } from '@/data/projects';
+import { IOS_SPRING } from '@/components/ui/MotionPrimitives';
 import TechAccordion from './TechAccordion';
 
 interface PlainProjectCardProps {
@@ -24,12 +26,15 @@ export default function PlainProjectCard({ project }: PlainProjectCardProps) {
   };
 
   return (
-    <div
+    <motion.div
+      whileHover={{ y: -3 }}
+      whileTap={{ scale: 0.985 }}
+      transition={IOS_SPRING}
       className="group/card cursor-pointer max-w-2xl p-2 pb-3 -m-4 border-2
                  shadow-[inset_0px_0px_2px_2px_rgba(0,0,0,0.08)]
                  dark:shadow-[inset_0px_0px_4px_4px_rgba(255,255,255,0.04)]
                  border-border-primary rounded-md bg-bg-primary
-                 hover:bg-bg-elevated/50 transition-colors duration-200 flex flex-col"
+                 hover:bg-bg-elevated/50 hover:border-border-accent/60 transition-colors duration-200 flex flex-col"
       onClick={openProjectDetail}
       onKeyDown={(event) => {
         if (event.key === 'Enter' || event.key === ' ') {
@@ -47,7 +52,7 @@ export default function PlainProjectCard({ project }: PlainProjectCardProps) {
           <img
             src={cardImage}
             alt={project.title}
-            className="w-full h-full object-cover group-hover/card:scale-[1.02] transition-transform duration-500 ease-out"
+            className="w-full h-full object-cover group-hover/card:scale-[1.03] transition-transform duration-500 ease-ios"
           />
         ) : (
           <div className="w-full h-full flex flex-col items-center justify-center p-6 text-center bg-gradient-to-br from-bg-elevated to-bg-badge/20">
@@ -113,6 +118,6 @@ export default function PlainProjectCard({ project }: PlainProjectCardProps) {
           <TechAccordion tags={project.tags} projectId={project.id} />
         </div>
       </div>
-    </div>
+    </motion.div>
   );
 }

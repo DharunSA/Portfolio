@@ -1,6 +1,7 @@
 import { GitHubCalendar } from 'react-github-calendar';
 import { siteConfig } from '@/data/siteConfig';
 import { useTheme } from '@/contexts/ThemeContext';
+import { Reveal } from '@/components/ui/MotionPrimitives';
 
 export default function GithubActivity() {
   const { theme } = useTheme();
@@ -19,11 +20,13 @@ export default function GithubActivity() {
     <section id="github-activity" className="w-full flex justify-center px-4 lg:px-0 mb-6">
       <div className="max-w-2xl w-full">
 
-        <h2 className="text-4xl font-light text-text-primary mb-4 font-instrumentserif">
-          GitHub Activity
-        </h2>
+        <Reveal>
+          <h2 className="text-4xl font-light text-text-primary mb-4 font-instrumentserif">
+            GitHub Activity
+          </h2>
+        </Reveal>
 
-        <div className="overflow-x-auto hide-scrollbar w-full">
+        <Reveal delay={0.06} className="overflow-x-auto hide-scrollbar w-full">
           <GitHubCalendar
             username={siteConfig.socials.github.username}
             theme={monoTheme}
@@ -41,7 +44,7 @@ export default function GithubActivity() {
               },
             }}
           />
-        </div>
+        </Reveal>
 
       </div>
     </section>

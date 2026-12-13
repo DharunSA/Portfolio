@@ -1,22 +1,23 @@
 import { ExternalLink } from 'lucide-react';
 import { certificates, achievements, education } from '@/data/achievements';
+import { Reveal, StaggerList, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 /* ── Certifications ──────────────────────────────────────── */
 export function Certifications() {
   return (
     <section id="certificates" className="w-full flex justify-center items-center px-4 lg:px-0 mb-12">
       <div className="max-w-2xl w-full flex flex-col h-full">
-        <div className="mb-6">
+        <Reveal className="mb-6">
           <h2 className="text-4xl font-light text-text-primary text-start font-instrumentserif">
             Certifications.
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="divide-y divide-border-primary">
+        <StaggerList staggerDelay={0.05} className="divide-y divide-border-primary">
           {certificates.map((cert) => {
             const isPlaceholder = cert.credential.startsWith('[');
             return (
-              <div key={cert.id} className="py-5 first:pt-0">
+              <StaggerItem key={cert.id} className="py-5 first:pt-0">
                 <div className="flex items-center justify-between gap-3">
                   <div className="flex items-center flex-wrap gap-x-1.5 gap-y-0.5 min-w-0">
                     <span className="text-base font-medium text-text-primary font-instrumentsans">
@@ -40,7 +41,7 @@ export function Certifications() {
                       href={cert.credential}
                       target="_blank"
                       rel="noopener noreferrer"
-                      className="p-1.5 rounded-lg transition hover:bg-hover-tint shrink-0"
+                      className="p-1.5 rounded-lg transition-all hover:bg-hover-tint active:scale-90 shrink-0"
                       aria-label={`View ${cert.title} credential`}
                     >
                       <ExternalLink size={15} className="text-text-muted" />
@@ -56,10 +57,10 @@ export function Certifications() {
                     {cert.description}
                   </p>
                 )}
-              </div>
+              </StaggerItem>
             );
           })}
-        </div>
+        </StaggerList>
       </div>
     </section>
   );
@@ -70,47 +71,49 @@ export function Education() {
   return (
     <section id="education" className="w-full flex justify-center items-center px-4 lg:px-0 mb-12">
       <div className="max-w-2xl w-full flex flex-col h-full">
-        <div className="mb-6">
+        <Reveal className="mb-6">
           <h2 className="text-4xl font-light text-text-primary text-start font-instrumentserif">
             Education.
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="space-y-4">
+        <StaggerList staggerDelay={0.06} className="space-y-4">
           {education.map((edu) => (
-            <div key={edu.id} className="p-5 rounded-lg border-2 border-border-primary card-inset-shadow bg-bg-primary">
-              <div className="flex items-start gap-3.5 mb-3">
-                {edu.logo && (
-                  <div className="w-10 h-10 rounded-xl bg-white border border-border-primary/60 card-inset-shadow flex items-center justify-center overflow-hidden shrink-0 p-1 mt-0.5">
-                    <img src={edu.logo} alt={`${edu.institution} logo`} className="w-full h-full object-contain" />
+            <StaggerItem key={edu.id}>
+              <div className="p-5 rounded-lg border-2 border-border-primary card-inset-shadow bg-bg-primary transition-colors duration-200 hover:bg-bg-elevated/30">
+                <div className="flex items-start gap-3.5 mb-3">
+                  {edu.logo && (
+                    <div className="w-10 h-10 rounded-xl bg-white border border-border-primary/60 card-inset-shadow flex items-center justify-center overflow-hidden shrink-0 p-1 mt-0.5">
+                      <img src={edu.logo} alt={`${edu.institution} logo`} className="w-full h-full object-contain" />
+                    </div>
+                  )}
+                  <div className="min-w-0 flex-1">
+                    <div className="flex items-start justify-between gap-2 mb-0.5">
+                      <h3 className="text-base font-medium text-text-primary font-instrumentsans leading-snug">
+                        {edu.degree}
+                      </h3>
+                      <span className="text-sm text-text-muted whitespace-nowrap font-instrumentsans shrink-0">
+                        {edu.period}
+                      </span>
+                    </div>
+                    <p className="text-sm text-text-secondary font-instrumentsans">{edu.institution}</p>
+                    <p className="text-xs text-text-muted font-instrumentsans mt-1">
+                      {edu.location} · GPA: <span className="text-text-primary font-medium">{edu.gpa}</span>
+                    </p>
                   </div>
-                )}
-                <div className="min-w-0 flex-1">
-                  <div className="flex items-start justify-between gap-2 mb-0.5">
-                    <h3 className="text-base font-medium text-text-primary font-instrumentsans leading-snug">
-                      {edu.degree}
-                    </h3>
-                    <span className="text-sm text-text-muted whitespace-nowrap font-instrumentsans shrink-0">
-                      {edu.period}
+                </div>
+
+                <div className="flex flex-wrap gap-1.5 pt-1">
+                  {edu.coursework.map((c) => (
+                    <span key={c} className="text-[11px] px-2 py-0.5 rounded-md bg-bg-badge/10 border border-border-primary text-text-muted font-mono">
+                      {c}
                     </span>
-                  </div>
-                  <p className="text-sm text-text-secondary font-instrumentsans">{edu.institution}</p>
-                  <p className="text-xs text-text-muted font-instrumentsans mt-1">
-                    {edu.location} · GPA: <span className="text-text-primary font-medium">{edu.gpa}</span>
-                  </p>
+                  ))}
                 </div>
               </div>
-
-              <div className="flex flex-wrap gap-1.5 pt-1">
-                {edu.coursework.map((c) => (
-                  <span key={c} className="text-[11px] px-2 py-0.5 rounded-md bg-bg-badge/10 border border-border-primary text-text-muted font-mono">
-                    {c}
-                  </span>
-                ))}
-              </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerList>
       </div>
     </section>
   );
@@ -128,15 +131,15 @@ export function Achievements() {
   return (
     <section id="achievements" className="w-full flex justify-center items-center px-4 lg:px-0 mb-12">
       <div className="max-w-2xl w-full flex flex-col h-full">
-        <div className="mb-6">
+        <Reveal className="mb-6">
           <h2 className="text-4xl font-light text-text-primary text-start font-instrumentserif">
             Leadership & Achievements.
           </h2>
-        </div>
+        </Reveal>
 
-        <div className="divide-y divide-border-primary">
+        <StaggerList staggerDelay={0.055} className="divide-y divide-border-primary">
           {achievements.map((item) => (
-            <div key={item.id} className="flex items-start gap-4 py-5 first:pt-0">
+            <StaggerItem key={item.id} className="flex items-start gap-4 py-5 first:pt-0">
               <span className="text-2xl shrink-0 mt-0.5">{iconMap[item.icon]}</span>
               <div className="min-w-0">
                 <div className="flex items-baseline justify-between gap-2 mb-0.5 flex-wrap">
@@ -146,9 +149,9 @@ export function Achievements() {
                 <p className="text-sm text-text-muted font-instrumentsans mb-1">{item.subtitle}</p>
                 <p className="text-sm text-text-secondary font-instrumentsans leading-relaxed">{item.description}</p>
               </div>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerList>
       </div>
     </section>
   );

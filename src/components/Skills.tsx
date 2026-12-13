@@ -1,5 +1,6 @@
 import { techRegistry, type TechItem } from '@/data/skills';
 import { useState } from 'react';
+import { Reveal, StaggerList, StaggerItem } from '@/components/ui/MotionPrimitives';
 
 function TechIconCard({ item, isNeighbor }: { item: TechItem; isNeighbor: boolean }) {
   const [hasError, setHasError] = useState(false);
@@ -10,7 +11,7 @@ function TechIconCard({ item, isNeighbor }: { item: TechItem; isNeighbor: boolea
         w-9 h-9 rounded-[9px] overflow-hidden cursor-pointer shrink-0
         flex items-center justify-center
         transition-transform duration-300
-        group-hover:-translate-y-3 group-hover:scale-125
+        group-hover:-translate-y-3 group-hover:scale-125 active:scale-95
       "
       style={{
         transitionTimingFunction: 'cubic-bezier(0.34, 1.56, 0.64, 1)',
@@ -43,12 +44,14 @@ const Skills = () => {
     <section id="skills" className="w-full flex justify-center items-center px-4 lg:px-0 mb-8">
       <div className="max-w-2xl w-full flex flex-col">
 
-        <h2 className="text-4xl font-light text-text-primary mb-5 font-instrumentserif">
-          Tech Stack — That helps me get the stuff done.
-        </h2>
+        <Reveal>
+          <h2 className="text-4xl font-light text-text-primary mb-5 font-instrumentserif">
+            Tech Stack — That helps me get the stuff done.
+          </h2>
+        </Reveal>
 
         {/* Extra top space so the popped icon + tooltip don't get cut */}
-        <div className="pt-10">
+        <Reveal delay={0.05} className="pt-10">
           <div className="flex items-end flex-wrap gap-[6px] px-3 py-3 rounded-xl border border-border-primary bg-bg-card card-inset-shadow w-full">
             {techRegistry.map((item, index) => {
               const isNeighbor = activeIdx !== null && Math.abs(activeIdx - index) === 1;
@@ -89,18 +92,18 @@ const Skills = () => {
               );
             })}
           </div>
-        </div>
+        </Reveal>
 
         {/* Category counts */}
-        <div className="flex flex-wrap gap-3 mt-3">
+        <StaggerList staggerDelay={0.04} className="flex flex-wrap gap-3 mt-3">
           {(['languages', 'frameworks', 'cloud', 'tools'] as const).map((cat) => (
-            <div key={cat} className="flex items-center gap-1.5 text-xs text-text-muted font-instrumentsans">
+            <StaggerItem key={cat} className="flex items-center gap-1.5 text-xs text-text-muted font-instrumentsans">
               <span className="w-1.5 h-1.5 rounded-full bg-border-accent" />
               <span className="capitalize">{cat}</span>
               <span className="opacity-50">({techRegistry.filter((t) => t.category === cat).length})</span>
-            </div>
+            </StaggerItem>
           ))}
-        </div>
+        </StaggerList>
       </div>
     </section>
   );

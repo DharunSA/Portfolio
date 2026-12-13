@@ -1,5 +1,7 @@
 import { useEffect, useRef, useState } from 'react';
 import { Play, Pause } from 'lucide-react';
+import { AnimatePresence, motion } from 'framer-motion';
+import { IOS_EASE } from '@/components/ui/MotionPrimitives';
 
 export default function AudioIntroEasterEgg() {
   const audioRef = useRef<HTMLAudioElement | null>(null);
@@ -71,11 +73,31 @@ export default function AudioIntroEasterEgg() {
           title={playing ? 'Pause intro' : 'Play intro'}
           className="relative shrink-0 flex items-center justify-center w-8 h-8 rounded-full bg-zinc-900 text-white dark:bg-zinc-100 dark:text-zinc-900 hover:scale-105 active:scale-95 transition-transform shadow-sm cursor-pointer"
         >
-          {playing ? (
-            <Pause size={13} className="fill-current" />
-          ) : (
-            <Play size={13} className="fill-current ml-0.5" />
-          )}
+          <AnimatePresence mode="wait" initial={false}>
+            {playing ? (
+              <motion.span
+                key="pause"
+                initial={{ opacity: 0, scale: 0.7 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.7 }}
+                transition={{ duration: 0.14, ease: IOS_EASE }}
+                className="flex items-center justify-center"
+              >
+                <Pause size={13} className="fill-current" />
+              </motion.span>
+            ) : (
+              <motion.span
+                key="play"
+                initial={{ opacity: 0, scale: 0.7 }}
+                animate={{ opacity: 1, scale: 1 }}
+                exit={{ opacity: 0, scale: 0.7 }}
+                transition={{ duration: 0.14, ease: IOS_EASE }}
+                className="flex items-center justify-center"
+              >
+                <Play size={13} className="fill-current ml-0.5" />
+              </motion.span>
+            )}
+          </AnimatePresence>
         </button>
 
         {/* Subtle playback progress bar along bottom edge */}

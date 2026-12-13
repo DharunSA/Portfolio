@@ -1,6 +1,7 @@
 import { Link } from 'react-router-dom';
 import { ArrowLeft, ArrowRight, BookOpen, Globe, GitBranch, Package } from 'lucide-react';
 import type { CaseStudy, CaseStudyLink } from '@/data/caseStudy';
+import { Reveal } from '@/components/ui/MotionPrimitives';
 import { MermaidDiagram } from './MermaidDiagram';
 import { CaseStudyText } from './CaseStudyText';
 import { CaseStudyScrollNav, type CaseStudySection } from './CaseStudyScrollNav';
@@ -74,7 +75,7 @@ export function CaseStudyView({ caseStudy }: { caseStudy: CaseStudy }) {
 
       <div className="px-4 lg:px-0 pt-8">
         {/* Header + banner */}
-        <div className="w-full flex flex-col">
+        <Reveal immediate y={10} className="w-full flex flex-col">
           <div className="w-full mb-6 flex flex-col items-start justify-start">
             <h1 className="text-4xl font-light tracking-tight text-text-primary font-instrumentserif leading-tight">
               {caseStudy.title}
@@ -95,10 +96,10 @@ export function CaseStudyView({ caseStudy }: { caseStudy: CaseStudy }) {
               />
             </div>
           )}
-        </div>
+        </Reveal>
 
         {/* Technologies */}
-        <div className="w-full flex flex-col mt-10">
+        <Reveal className="w-full flex flex-col mt-10">
           <div id="cs-technologies" className="w-full scroll-mt-28">
             <h2 className={sectionHeadingClass}>Technologies Used</h2>
             <div className="w-full mt-4">
@@ -111,21 +112,21 @@ export function CaseStudyView({ caseStudy }: { caseStudy: CaseStudy }) {
               </ul>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Overview */}
-        <div className="w-full flex flex-col mt-10">
+        <Reveal className="w-full flex flex-col mt-10">
           <div id="cs-overview" className="w-full scroll-mt-28">
             <h2 className={sectionHeadingClass}>Project Overview</h2>
             <div className="w-full mt-4">
               <CaseStudyText content={caseStudy.overview} size="base" />
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Links */}
         {caseStudy.links.length > 0 && (
-          <div className="w-full flex flex-col mt-10">
+          <Reveal className="w-full flex flex-col mt-10">
             <div id="cs-links" className="w-full scroll-mt-28">
               <h2 className={sectionHeadingClass}>Project Links</h2>
               <div className="w-full mt-4 flex flex-wrap gap-4">
@@ -135,7 +136,7 @@ export function CaseStudyView({ caseStudy }: { caseStudy: CaseStudy }) {
                     href={link.href}
                     target="_blank"
                     rel="noopener noreferrer"
-                    className={`${pillClass} hover:bg-hover-tint hover:border-border-accent transition-colors`}
+                    className={`${pillClass} hover:bg-hover-tint hover:border-border-accent active:scale-[0.97] transition-all duration-200`}
                   >
                     <LinkIcon type={link.type} />
                     {link.label}
@@ -143,11 +144,11 @@ export function CaseStudyView({ caseStudy }: { caseStudy: CaseStudy }) {
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
         )}
 
         {/* Details / Features */}
-        <div className="w-full flex flex-col mt-10">
+        <Reveal className="w-full flex flex-col mt-10">
           <div id="cs-details" className="w-full scroll-mt-28">
             <h2 className={sectionHeadingClass}>Project Details</h2>
             <div className="w-full mt-4">
@@ -163,11 +164,11 @@ export function CaseStudyView({ caseStudy }: { caseStudy: CaseStudy }) {
               </ul>
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Metrics */}
         {caseStudy.metrics.length > 0 && (
-          <div className="w-full flex flex-col mt-10">
+          <Reveal className="w-full flex flex-col mt-10">
             <div id="cs-metrics" className="w-full scroll-mt-28">
               <h2 className={sectionHeadingClass}>At a Glance</h2>
               <div className="w-full mt-4 grid grid-cols-2 sm:grid-cols-4 gap-3">
@@ -183,11 +184,11 @@ export function CaseStudyView({ caseStudy }: { caseStudy: CaseStudy }) {
                 ))}
               </div>
             </div>
-          </div>
+          </Reveal>
         )}
 
         {/* Architecture — Mermaid */}
-        <div className="w-full flex flex-col mt-10">
+        <Reveal className="w-full flex flex-col mt-10">
           <div id="cs-architecture" className="w-full scroll-mt-28">
             <h2 className={sectionHeadingClass}>Project Architecture</h2>
           </div>
@@ -199,7 +200,7 @@ export function CaseStudyView({ caseStudy }: { caseStudy: CaseStudy }) {
           <div className="w-full mt-4">
             <MermaidDiagram chart={caseStudy.architecture.mermaid} />
           </div>
-        </div>
+        </Reveal>
 
         {/* Gallery */}
         {caseStudy.images.length > 0 && (
@@ -228,17 +229,17 @@ export function CaseStudyView({ caseStudy }: { caseStudy: CaseStudy }) {
         )}
 
         {/* Problem */}
-        <div className="w-full flex flex-col mt-10">
+        <Reveal className="w-full flex flex-col mt-10">
           <div id="cs-problem" className="w-full scroll-mt-28">
             <h2 className={sectionHeadingClass}>Problem Statement</h2>
             <div className="w-full mt-4">
               <CaseStudyText content={caseStudy.problem} />
             </div>
           </div>
-        </div>
+        </Reveal>
 
         {/* Challenges */}
-        <div className="w-full flex flex-col mt-10 gap-6">
+        <Reveal className="w-full flex flex-col mt-10 gap-6">
           <div id="cs-challenges" className="w-full scroll-mt-28">
             <h2 className={sectionHeadingClass}>Challenges</h2>
           </div>
@@ -250,11 +251,11 @@ export function CaseStudyView({ caseStudy }: { caseStudy: CaseStudy }) {
               <CaseStudyText content={challenge.description} />
             </div>
           ))}
-        </div>
+        </Reveal>
 
         {/* Learnings */}
         {caseStudy.learnings.length > 0 && (
-          <div className="w-full flex flex-col mt-10">
+          <Reveal className="w-full flex flex-col mt-10">
             <div id="cs-learnings" className="w-full scroll-mt-28">
               <h2 className={sectionHeadingClass}>Learnings</h2>
               <ul className="w-full mt-4 list-none space-y-2.5 pl-0">
@@ -265,7 +266,7 @@ export function CaseStudyView({ caseStudy }: { caseStudy: CaseStudy }) {
                 ))}
               </ul>
             </div>
-          </div>
+          </Reveal>
         )}
 
         {/* Next steps */}
@@ -316,13 +317,32 @@ export function CaseStudyView({ caseStudy }: { caseStudy: CaseStudy }) {
         </div>
 
         {/* Closing */}
-        <div className="w-full flex flex-col mt-8">
-          <div className="w-full items-center justify-center flex h-28 sm:h-32 bg-bg-elevated rounded-md">
-            <h2 className="text-2xl sm:text-3xl font-light tracking-tight text-text-primary font-instrumentserif">
+        <Reveal scale={0.985} className="w-full flex flex-col mt-8">
+          <div className="group relative w-full overflow-hidden rounded-xl border border-border-primary card-inset-shadow h-32 sm:h-40 flex items-center justify-center bg-[#0b0d13]">
+            {/* Background Image */}
+            <img
+              src="/kb.jpg"
+              alt=""
+              aria-hidden="true"
+              className="absolute inset-0 w-full h-full object-cover object-center pointer-events-none select-none scale-[1.02] group-hover:scale-[1.05] transition-transform duration-700 ease-ios"
+            />
+
+            {/* Readability Scrim Overlay */}
+            <div
+              aria-hidden="true"
+              className="absolute inset-0 pointer-events-none"
+              style={{
+                background:
+                  'radial-gradient(circle at center, rgba(10, 12, 18, 0.56) 0%, rgba(10, 12, 18, 0.42) 60%, rgba(10, 12, 18, 0.68) 100%)',
+              }}
+            />
+
+            {/* Overlayed Text */}
+            <h2 className="relative z-10 text-2xl sm:text-3xl font-light tracking-tight text-white font-instrumentserif drop-shadow-[0_2px_10px_rgba(0,0,0,0.65)]">
               &ldquo;Keep Building&rdquo;
             </h2>
           </div>
-        </div>
+        </Reveal>
       </div>
 
       {/* Floating scroll progress pill */}

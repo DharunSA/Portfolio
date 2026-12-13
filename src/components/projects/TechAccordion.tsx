@@ -1,5 +1,7 @@
 import { useState } from 'react';
+import { AnimatePresence, motion } from 'framer-motion';
 import { getTechIcon, hasTechIcon } from '@/data/techIcons';
+import { IOS_EASE } from '@/components/ui/MotionPrimitives';
 
 interface TechAccordionProps {
   tags: string[];
@@ -39,16 +41,22 @@ export default function TechAccordion({ tags, projectId }: TechAccordionProps) {
                 alt={tag}
                 className="w-full h-full object-cover rounded-full pointer-events-none"
               />
-              {hoveredTag === tag && (
-                <div
-                  className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2.5 py-1
-                             bg-black/90 border border-white/15 text-white text-[10px] font-medium
-                             rounded-md shadow-xl whitespace-nowrap z-50 pointer-events-none"
-                >
-                  {tag}
-                  <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-black/90" />
-                </div>
-              )}
+              <AnimatePresence>
+                {hoveredTag === tag && (
+                  <motion.div
+                    initial={{ opacity: 0, y: 4, scale: 0.9, x: '-50%' }}
+                    animate={{ opacity: 1, y: 0, scale: 1, x: '-50%' }}
+                    exit={{ opacity: 0, y: 3, scale: 0.92, x: '-50%' }}
+                    transition={{ duration: 0.16, ease: IOS_EASE }}
+                    className="absolute bottom-full left-1/2 mb-2 px-2.5 py-1
+                               bg-black/90 border border-white/15 text-white text-[10px] font-medium
+                               rounded-md shadow-xl whitespace-nowrap z-50 pointer-events-none"
+                  >
+                    {tag}
+                    <div className="absolute top-full left-1/2 -translate-x-1/2 border-4 border-transparent border-t-black/90" />
+                  </motion.div>
+                )}
+              </AnimatePresence>
             </div>
           );
         })}

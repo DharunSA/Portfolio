@@ -1,5 +1,7 @@
 import { useEffect, useState } from 'react';
+import { motion } from 'framer-motion';
 import { siteConfig } from '@/data/siteConfig';
+import { IOS_SPRING, Reveal } from '@/components/ui/MotionPrimitives';
 
 const Contact = () => {
   const { email, socials } = siteConfig;
@@ -30,7 +32,7 @@ const Contact = () => {
         id="contact"
         className="w-full max-w-3xl mx-auto px-4 lg:px-0 py-10"
       >
-        <div className="relative w-full overflow-hidden rounded-xl border-2 border-border-primary card-inset-shadow px-6 sm:px-10 py-14 sm:py-16 flex flex-col items-center justify-center text-center bg-[#0b0d13]">
+        <Reveal y={16} scale={0.988} className="relative w-full overflow-hidden rounded-xl border-2 border-border-primary card-inset-shadow px-6 sm:px-10 py-14 sm:py-16 flex flex-col items-center justify-center text-center bg-[#0b0d13]">
           {/* Background Video */}
           <video
             src="/footer.mp4"
@@ -64,31 +66,40 @@ const Contact = () => {
             </p>
 
             {/* Primary CTA */}
-            <a
+            <motion.a
               href={`mailto:${email}`}
-              className="mt-2 px-6 py-2.5 rounded-md border border-white/25 bg-black/45 backdrop-blur-md text-sm font-medium text-white hover:bg-white/15 hover:border-white/50 transition-all duration-200 font-instrumentsans shadow-lg"
+              whileHover={{ y: -1 }}
+              whileTap={{ scale: 0.96 }}
+              transition={IOS_SPRING}
+              className="mt-2 px-6 py-2.5 rounded-md border border-white/25 bg-black/45 backdrop-blur-md text-sm font-medium text-white hover:bg-white/15 hover:border-white/50 transition-colors duration-200 font-instrumentsans shadow-lg"
             >
               {email}
-            </a>
+            </motion.a>
 
             {/* Social icons */}
             <div className="flex items-center gap-4 mt-2 text-zinc-300">
-              <a
+              <motion.a
                 href={socials.github.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="GitHub"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.9 }}
+                transition={IOS_SPRING}
                 className="hover:text-white transition-colors duration-200"
               >
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22" />
                 </svg>
-              </a>
-              <a
+              </motion.a>
+              <motion.a
                 href={socials.linkedin.url}
                 target="_blank"
                 rel="noopener noreferrer"
                 aria-label="LinkedIn"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.9 }}
+                transition={IOS_SPRING}
                 className="hover:text-white transition-colors duration-200"
               >
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
@@ -96,17 +107,20 @@ const Contact = () => {
                   <rect x="2" y="9" width="4" height="12" />
                   <circle cx="4" cy="4" r="2" />
                 </svg>
-              </a>
-              <a
+              </motion.a>
+              <motion.a
                 href={`mailto:${email}`}
                 aria-label="Email"
+                whileHover={{ y: -2 }}
+                whileTap={{ scale: 0.9 }}
+                transition={IOS_SPRING}
                 className="hover:text-white transition-colors duration-200"
               >
                 <svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round">
                   <path d="M4 4h16c1.1 0 2 .9 2 2v12c0 1.1-.9 2-2 2H4c-1.1 0-2-.9-2-2V6c0-1.1.9-2 2-2z" />
                   <polyline points="22,6 12,13 2,6" />
                 </svg>
-              </a>
+              </motion.a>
             </div>
 
             {/* Quote */}
@@ -114,7 +128,7 @@ const Contact = () => {
               &ldquo;Never stop building&rdquo;
             </p>
           </div>
-        </div>
+        </Reveal>
       </section>
 
       {/* ── Footer ────────────────────────────────────────── */}
